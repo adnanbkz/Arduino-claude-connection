@@ -12,6 +12,8 @@ Pulsas el botón A y se ejecuta. No pulsas y Claude Code pregunta como siempre.
 [![Claude Code](https://img.shields.io/badge/Claude_Code-hook-D97757?logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 
+[English](README.en.md) · **Español**
+
 <img src="docs/montaje.jpg" alt="Arduino Uno con una pantalla LCD azul que muestra CLAUDE CODE y > esperando, cableada en una protoboard junto al botón A" width="380">
 
 [Qué hace](#-qué-hace) · [Material](#-material) · [Montaje](#-montaje) · [Software](#-software) · [Cómo funciona](#-cómo-funciona) · [Problemas](#-problemas-frecuentes)
@@ -19,7 +21,7 @@ Pulsas el botón A y se ejecuta. No pulsas y Claude Code pregunta como siempre.
 </div>
 
 > [!NOTE]
-> **Proyecto en pruebas.** La cadena completa funciona probada a mano (hook → puente → Arduino → botón → `allow`). Falta confirmar que todas las versiones de Claude Code llamen al hook; en la app de escritorio todavía no lo hemos visto.
+> **Probado y funcionando** en macOS: Claude Code llama al hook, la pantalla muestra el comando y al pulsar A se ejecuta sin preguntar.
 
 <br>
 

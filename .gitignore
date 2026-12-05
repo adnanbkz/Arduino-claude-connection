@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Copias de trabajo que crea la app de Claude
+.claude/worktrees/

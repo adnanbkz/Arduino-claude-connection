@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="710" viewBox="0 0 900 710" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="900" height="710" rx="18" fill="#ffffff" stroke="#d0d7de"/>
+<text x="450.0" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2328">Wiring diagram</text>
+<line x1="200.0" y1="70" x2="226.0" y2="70" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+<text x="234.0" y="75" font-size="13" fill="#656d76">5V · power</text>
+<line x1="330.0" y1="70" x2="356.0" y2="70" stroke="#30343b" stroke-width="5" stroke-linecap="round"/>
+<text x="364.0" y="75" font-size="13" fill="#656d76">GND · ground</text>
+<line x1="460.0" y1="70" x2="486.0" y2="70" stroke="#f76b15" stroke-width="5" stroke-linecap="round"/>
+<text x="494.0" y="75" font-size="13" fill="#656d76">data</text>
+<line x1="590.0" y1="70" x2="616.0" y2="70" stroke="#d9a400" stroke-width="5" stroke-linecap="round"/>
+<text x="624.0" y="75" font-size="13" fill="#656d76">button</text>
+<rect x="40" y="92" width="190" height="510" rx="12" fill="#1d3b2a"/>
+<text x="135.0" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">LCD 1602A</text>
+<rect x="670" y="92" width="190" height="574" rx="12" fill="#00878f"/>
+<text x="765.0" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Arduino Uno</text>
+<text x="208" y="133" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">1</tspan>  VSS</text>
+<circle cx="222" cy="128" r="5" fill="#e7c35a"/>
+<line x1="222" y1="128" x2="678" y2="128" stroke="#30343b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="128" r="5" fill="#e7c35a"/>
+<text x="692" y="133" font-size="13" font-weight="600" fill="#ffffff">GND</text>
+<text x="208" y="163" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">2</tspan>  VDD</text>
+<circle cx="222" cy="158" r="5" fill="#e7c35a"/>
+<line x1="222" y1="158" x2="678" y2="158" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="158" r="5" fill="#e7c35a"/>
+<text x="692" y="163" font-size="13" font-weight="600" fill="#ffffff">5V</text>
+<text x="208" y="193" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">3</tspan>  V0</text>
+<circle cx="222" cy="188" r="5" fill="#e7c35a"/>
+<line x1="222" y1="188" x2="420.0" y2="188" stroke="#30343b" stroke-width="4" stroke-linecap="round"/>
+<line x1="480.0" y1="188" x2="678" y2="188" stroke="#30343b" stroke-width="4" stroke-linecap="round"/>
+<rect x="420.0" y="180" width="60" height="16" rx="7" fill="#e9d8b4" stroke="#b89b65"/><rect x="432.0" y="180" width="5" height="16" fill="#8b5a2b"/><rect x="442.0" y="180" width="5" height="16" fill="#111"/><rect x="452.0" y="180" width="5" height="16" fill="#e5484d"/><rect x="468.0" y="180" width="5" height="16" fill="#c9a227"/><text x="450.0" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2328">1 kΩ</text>
+<circle cx="678" cy="188" r="5" fill="#e7c35a"/>
+<text x="692" y="193" font-size="13" font-weight="600" fill="#ffffff">GND</text>
+<text x="208" y="223" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">4</tspan>  RS</text>
+<circle cx="222" cy="218" r="5" fill="#e7c35a"/>
+<line x1="222" y1="218" x2="678" y2="218" stroke="#f76b15" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="218" r="5" fill="#e7c35a"/>
+<text x="692" y="223" font-size="13" font-weight="600" fill="#ffffff">pin 12</text>
+<text x="208" y="253" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">5</tspan>  RW</text>
+<circle cx="222" cy="248" r="5" fill="#e7c35a"/>
+<line x1="222" y1="248" x2="678" y2="248" stroke="#30343b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="248" r="5" fill="#e7c35a"/>
+<text x="692" y="253" font-size="13" font-weight="600" fill="#ffffff">GND</text>
+<text x="208" y="283" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">6</tspan>  E</text>
+<circle cx="222" cy="278" r="5" fill="#e7c35a"/>
+<line x1="222" y1="278" x2="678" y2="278" stroke="#f76b15" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="278" r="5" fill="#e7c35a"/>
+<text x="692" y="283" font-size="13" font-weight="600" fill="#ffffff">pin 11</text>
+<text x="208" y="313" text-anchor="end" font-size="13" fill="#7f9a8a"><tspan font-weight="700">7</tspan>  D0</text>
+<circle cx="222" cy="308" r="5" fill="#4b6656"/>
+<text x="450.0" y="358.0" text-anchor="middle" font-size="13" font-style="italic" fill="#656d76">7 – 10 not connected (4-bit mode)</text>
+<text x="208" y="343" text-anchor="end" font-size="13" fill="#7f9a8a"><tspan font-weight="700">8</tspan>  D1</text>
+<circle cx="222" cy="338" r="5" fill="#4b6656"/>
+<text x="208" y="373" text-anchor="end" font-size="13" fill="#7f9a8a"><tspan font-weight="700">9</tspan>  D2</text>
+<circle cx="222" cy="368" r="5" fill="#4b6656"/>
+<text x="208" y="403" text-anchor="end" font-size="13" fill="#7f9a8a"><tspan font-weight="700">10</tspan>  D3</text>
+<circle cx="222" cy="398" r="5" fill="#4b6656"/>
+<text x="208" y="433" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">11</tspan>  D4</text>
+<circle cx="222" cy="428" r="5" fill="#e7c35a"/>
+<line x1="222" y1="428" x2="678" y2="428" stroke="#f76b15" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="428" r="5" fill="#e7c35a"/>
+<text x="692" y="433" font-size="13" font-weight="600" fill="#ffffff">pin 5</text>
+<text x="208" y="463" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">12</tspan>  D5</text>
+<circle cx="222" cy="458" r="5" fill="#e7c35a"/>
+<line x1="222" y1="458" x2="678" y2="458" stroke="#f76b15" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="458" r="5" fill="#e7c35a"/>
+<text x="692" y="463" font-size="13" font-weight="600" fill="#ffffff">pin 4</text>
+<text x="208" y="493" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">13</tspan>  D6</text>
+<circle cx="222" cy="488" r="5" fill="#e7c35a"/>
+<line x1="222" y1="488" x2="678" y2="488" stroke="#f76b15" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="488" r="5" fill="#e7c35a"/>
+<text x="692" y="493" font-size="13" font-weight="600" fill="#ffffff">pin 3</text>
+<text x="208" y="523" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">14</tspan>  D7</text>
+<circle cx="222" cy="518" r="5" fill="#e7c35a"/>
+<line x1="222" y1="518" x2="678" y2="518" stroke="#f76b15" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="518" r="5" fill="#e7c35a"/>
+<text x="692" y="523" font-size="13" font-weight="600" fill="#ffffff">pin 2</text>
+<text x="208" y="553" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">15</tspan>  A  ☀</text>
+<circle cx="222" cy="548" r="5" fill="#e7c35a"/>
+<line x1="222" y1="548" x2="420.0" y2="548" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
+<line x1="480.0" y1="548" x2="678" y2="548" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
+<rect x="420.0" y="540" width="60" height="16" rx="7" fill="#e9d8b4" stroke="#b89b65"/><rect x="432.0" y="540" width="5" height="16" fill="#e5484d"/><rect x="442.0" y="540" width="5" height="16" fill="#e5484d"/><rect x="452.0" y="540" width="5" height="16" fill="#8b5a2b"/><rect x="468.0" y="540" width="5" height="16" fill="#c9a227"/><text x="450.0" y="534" text-anchor="middle" font-size="12" font-weight="600" fill="#1f2328">220 Ω</text>
+<circle cx="678" cy="548" r="5" fill="#e7c35a"/>
+<text x="692" y="553" font-size="13" font-weight="600" fill="#ffffff">5V</text>
+<text x="208" y="583" text-anchor="end" font-size="13" fill="#ffffff"><tspan font-weight="700">16</tspan>  K  ☀</text>
+<circle cx="222" cy="578" r="5" fill="#e7c35a"/>
+<line x1="222" y1="578" x2="678" y2="578" stroke="#30343b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="678" cy="578" r="5" fill="#e7c35a"/>
+<text x="692" y="583" font-size="13" font-weight="600" fill="#ffffff">GND</text>
+<text x="208" y="645" text-anchor="end" font-size="13" font-weight="700" fill="#1f2328">Button A</text>
+<line x1="240" y1="640" x2="424.0" y2="640" stroke="#30343b" stroke-width="4" stroke-linecap="round"/>
+<text x="242" y="630" font-size="12" fill="#656d76">GND</text>
+<line x1="476.0" y1="640" x2="678" y2="640" stroke="#d9a400" stroke-width="4" stroke-linecap="round"/>
+<rect x="424.0" y="622" width="52" height="36" rx="6" fill="#2b2f36"/>
+<circle cx="450.0" cy="640" r="11" fill="#11151a" stroke="#555" />
+<text x="450.0" y="674" text-anchor="middle" font-size="12" fill="#656d76">push button (legs in different columns)</text>
+<circle cx="678" cy="640" r="5" fill="#e7c35a"/>
+<text x="692" y="645" font-size="13" font-weight="600" fill="#ffffff">pin 7</text>
+<text x="450.0" y="696" text-anchor="middle" font-size="12" fill="#656d76">5V and GND wires go through the breadboard + and − rails</text>
+</svg>
