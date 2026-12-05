@@ -10,65 +10,129 @@ Claude Code ──► hook_permiso.py ──► puente.py ──USB──► Ard
      └──────────────── "allow" ◄──────── botón A pulsado ◄─┘
 ```
 
+<p align="center">
+  <img src="docs/montaje.jpg" alt="Arduino Uno con una pantalla LCD azul que muestra CLAUDE CODE y > esperando, cableada en una protoboard con el botón A" width="420">
+</p>
+
 > **Estado: en pruebas.** La parte física ya funciona probada a mano: hook → puente → Arduino → botón → `allow`. Lo que falta confirmar es que Claude Code llame al hook en todas sus versiones; en la app de escritorio todavía no lo hemos visto pasar.
 
-## Qué necesitas
+## Requisitos
 
-- Arduino Uno R3 (o compatible) y su cable USB
-- Pantalla LCD 1602A (controlador HD44780), la que viene en el Starter Kit
-- 1 pulsador
-- 1 resistencia de 220 Ω (luz de fondo) y 1 de 1 kΩ (contraste, en lugar del potenciómetro)
-- Protoboard y cables
-- Un ordenador con macOS, Python 3 y [arduino-cli](https://arduino.github.io/arduino-cli/) o el IDE de Arduino
+### Material
 
-## Conexiones
+| Cantidad | Pieza | Para qué |
+|---|---|---|
+| 1 | Arduino Uno R3 (o compatible) + cable USB | El cerebro: lee el botón y escribe en la pantalla |
+| 1 | Pantalla LCD 1602A (controlador HD44780) | Muestra la petición. Es la del Arduino Starter Kit |
+| 1 | Pulsador de 4 patas | El botón A, para aceptar |
+| 1 | Resistencia de 220 Ω (rojo-rojo-marrón) | Limita la corriente de la luz de fondo |
+| 1 | Resistencia de 1 kΩ (marrón-negro-rojo) | Fija el contraste. Vale también un potenciómetro de 10 kΩ |
+| 1 | Protoboard | Para conectar sin soldar |
+| ~16 | Cables macho-macho | Para las conexiones |
 
-La LCD funciona en modo de 4 bits.
+### Software
+
+- **macOS** (es donde está probado; el puente busca la placa en `/dev/cu.usbmodem*`)
+- **Python 3.9 o superior** (`python3 --version`). No hace falta instalar paquetes
+- **[arduino-cli](https://arduino.github.io/arduino-cli/)** o el **IDE de Arduino**, para subir el programa a la placa
+- **[Claude Code](https://docs.claude.com/en/docs/claude-code)**
+
+## Paso a paso
+
+### Parte 1: montaje
+
+**1. Pon la pantalla en la protoboard.** Pincha sus 16 pines en una misma fila, de forma que cada pin quede en una columna distinta. En una protoboard, los 5 agujeros de cada columna están unidos por dentro, así que cada pin de la LCD tendrá sus propios agujeros libres al lado para enchufar cables.
+
+**2. Lleva la corriente a los raíles.** Un cable del pin **5V** de la Arduino a la línea **+** de la protoboard, y otro de **GND** a la línea **−**. Esas líneas largas recorren toda la placa y sirven para dar corriente a todo lo demás.
+
+**3. Alimenta la pantalla.**
+- Pin 1 (VSS) → **−**
+- Pin 2 (VDD) → **+**
+- Pin 5 (RW) → **−** (la pantalla solo va a recibir datos, nunca enviarlos)
+
+**4. Enciende la luz de fondo.**
+- Pin 15 (A) → resistencia de **220 Ω** → **+**
+- Pin 16 (K) → **−**
+
+Al enchufar el USB, la pantalla debería iluminarse en azul.
+
+**5. Ajusta el contraste.** Pin 3 (V0) → resistencia de **1 kΩ** → **−**. Sin esto la pantalla se ve encendida pero vacía, o con una fila de cuadrados llenos.
+
+**6. Conecta los cables de datos.**
+
+| Pin LCD | Nombre | Pin Arduino |
+|---|---|---|
+| 4 | RS | 12 |
+| 6 | E | 11 |
+| 11 | D4 | 5 |
+| 12 | D5 | 4 |
+| 13 | D6 | 3 |
+| 14 | D7 | 2 |
+
+Los pines 7 a 10 de la pantalla se quedan sin conectar: en modo de 4 bits no hacen falta.
+
+**7. Coloca el botón A.** Pínchalo de forma que sus patas queden en columnas distintas (si dos patas comparten columna, el botón queda siempre "pulsado"). Una pata → **pin 7** de la Arduino; la pata del lado opuesto → **−**. No hace falta resistencia: el programa activa la que lleva la propia placa (`INPUT_PULLUP`).
+
+Resumen de todas las conexiones:
 
 | Pin LCD | Nombre | Va a |
 |---|---|---|
 | 1 | VSS | GND |
 | 2 | VDD | 5V |
-| 3 | V0 (contraste) | resistencia de 1 kΩ → GND |
+| 3 | V0 | 1 kΩ → GND |
 | 4 | RS | pin 12 |
 | 5 | RW | GND |
 | 6 | E | pin 11 |
-| 11 | D4 | pin 5 |
-| 12 | D5 | pin 4 |
-| 13 | D6 | pin 3 |
-| 14 | D7 | pin 2 |
-| 15 | A (luz +) | resistencia de 220 Ω → 5V |
-| 16 | K (luz −) | GND |
+| 11–14 | D4–D7 | pines 5, 4, 3, 2 |
+| 15 | A | 220 Ω → 5V |
+| 16 | K | GND |
+| — | Botón A | pin 7 y GND |
 
-**Botón A:** entre el **pin 7** y **GND**. No hace falta resistencia, porque el programa usa la resistencia interna de la placa (`INPUT_PULLUP`).
+### Parte 2: software
 
-Si ves la pantalla encendida pero sin texto, ajusta el contraste: prueba con una resistencia algo distinta en V0, o vuelve a poner un potenciómetro de 10 kΩ.
-
-## Instalación
-
-### 1. Programa la Arduino
+**8. Descarga el proyecto.**
 
 ```bash
+git clone https://github.com/adnanbkz/Arduino-claude-connection.git
+cd Arduino-claude-connection
+```
+
+**9. Instala arduino-cli y el soporte para la Uno** (si usas el IDE de Arduino, sáltate este paso).
+
+```bash
+brew install arduino-cli
+arduino-cli core install arduino:avr
 arduino-cli lib install LiquidCrystal
+```
+
+**10. Sube el programa a la Arduino.** Conéctala por USB y busca su puerto:
+
+```bash
+arduino-cli board list
+```
+
+Te saldrá algo como `/dev/cu.usbmodem1301`. Úsalo en lugar de `XXXX`:
+
+```bash
 arduino-cli compile --fqbn arduino:avr:uno claude_permisos
 arduino-cli upload  --fqbn arduino:avr:uno -p /dev/cu.usbmodemXXXX claude_permisos
 ```
 
-Para ver el puerto: `arduino-cli board list`. Al arrancar, la pantalla muestra el bichito, `CLAUDE CODE` y `> esperando`.
+Con el IDE de Arduino: abre `claude_permisos/claude_permisos.ino`, elige la placa **Arduino Uno** y su puerto, y pulsa **Subir**.
 
-### 2. Arranca el puente
+La pantalla debería mostrar el bichito, `CLAUDE CODE` y `> esperando`, como en la foto.
+
+**11. Arranca el puente** en una terminal y déjalo abierto:
 
 ```bash
 python3 puente.py
 ```
 
-Abrir el puerto USB reinicia la Arduino, así que el puente lo mantiene abierto y atiende las peticiones por un socket local (`~/.claude-permisos.sock`). Busca solo la primera placa en `/dev/cu.usbmodem*`; si tienes otra, pásale el puerto: `python3 puente.py /dev/cu.usbmodemXXXX`. Déjalo en marcha mientras uses Claude Code.
+Tiene que decir `Arduino lista.` y `Escuchando en ...`. Si tienes más de una placa conectada, indícale cuál: `python3 puente.py /dev/cu.usbmodemXXXX`.
 
-No necesita instalar nada: solo usa la biblioteca estándar de Python.
+¿Por qué hace falta? Cada vez que se abre el puerto USB, la Arduino se reinicia. El puente lo abre una sola vez, lo mantiene abierto y atiende las peticiones por un socket local (`~/.claude-permisos.sock`).
 
-### 3. Activa el hook
-
-El archivo `.claude/settings.json` de este repositorio ya lo configura. Abre Claude Code **en esta carpeta**:
+**12. Abre Claude Code en la carpeta del proyecto.** El archivo `.claude/settings.json` ya activa el hook:
 
 ```json
 {
@@ -89,7 +153,22 @@ El archivo `.claude/settings.json` de este repositorio ya lo configura. Abre Cla
 }
 ```
 
-Para usarlo en otro proyecto, copia este bloque en el `.claude/settings.json` de ese proyecto y cambia la ruta por la ruta completa a `hook_permiso.py`.
+Para usarlo en otro proyecto, copia este bloque en el `.claude/settings.json` de ese proyecto y pon la ruta completa a `hook_permiso.py`.
+
+**13. Pruébalo.** Pídele a Claude Code algo como *"ejecuta `echo hola`"*. La pantalla mostrará `? Bash` y el comando deslizándose. Pulsa **A** antes de 25 segundos y se ejecutará sin preguntarte en el ordenador.
+
+Si no aparece nada en la pantalla, mira `~/.claude-permisos-hook.log`: si está vacío, Claude Code no está llamando al hook (revisa que abriste Claude Code en esta carpeta); si tiene líneas, el problema está en el puente o en la Arduino.
+
+### Problemas frecuentes
+
+| Qué pasa | Qué mirar |
+|---|---|
+| La pantalla no se enciende | Pines 15 y 16, y los cables a + y − |
+| Se enciende pero no hay texto | El contraste: resistencia del pin 3, o pon un potenciómetro |
+| Una fila de cuadrados llenos | El programa no ha llegado: repite el paso 10, y revisa RS y E |
+| Letras raras | Los cables D4–D7 están cruzados |
+| El botón no hace nada, o acepta solo | Dos patas del botón en la misma columna; gíralo 90° |
+| `No encuentro ninguna Arduino` | Cable USB de solo carga, o la placa está en otro puerto |
 
 ## Cómo funciona
 
